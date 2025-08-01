@@ -1,0 +1,64 @@
+version: "3.8"
+
+services:
+  # API Backend
+  barber-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - DB_HOST=barber-db
+      - DB_PORT=5432
+      - DB_NAME=barber_booking
+      - DB_USER=barber
+      - DB_PASSWORD=barbersecret
+    depends_on:
+      - barber-db
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: npm run dev
+
+  # Base de données PostgreSQL
+  barber-db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=barber_booking
+      - POSTGRES_USER=barber
+      - POSTGRES_PASSWORD=barbersecret
+    ports:
+      - "5432:5432"
+    volumes:
+      - barber_db_data:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # Interface d'administration
+  barber-admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3001
+    depends_on:
+      - barber-api
+    volumes:
+      - ./admin:/app
+      - /app/node_modules
+
+  # Serveur de fichiers statiques (SDK)
+  barber-cdn:
+    image: nginx:alpine
+    ports:
+      - "3003:80"
+    volumes:
+      - ./sdk:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/nginx.conf
+
+volumes:
+  barber_db_data:

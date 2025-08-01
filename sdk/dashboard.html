@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backoffice Prototype</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Dépendances JavaScript (React, Lucide, Babel) -->
+    <!-- IMPORTANT : L'ordre de ces scripts est crucial -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Lucide Icons (version UMD, compatible avec notre setup) -->
+    <script src="https://unpkg.com/lucide-react/dist/umd/lucide-react.js"></script>
+
+    <!-- Babel Standalone pour la transpilation JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Votre code React avec le type "text/babel" pour que Babel le transpile -->
+    <script type="text/babel">
+      const { useState } = React;
+
+      // On accède maintenant aux icônes via l'objet global `LucideReact`
+      const {
+        Settings,
+        Users,
+        Calendar,
+        Palette,
+        Code,
+        Eye,
+        Save,
+        Plus,
+        Edit2,
+        Trash2,
+        Copy,
+        ExternalLink,
+        BarChartHorizontal,
+        Scissors,
+        UtensilsCrossed,
+        Stethoscope,
+        Clock,
+        MapPin,
+        Phone,
+        Mail,
+        Star,
+      } = LucideReact;
+
+      const BackofficePrototype = () => {
+        const [activeTab, setActiveTab] = useState("dashboard");
+        const [businessData, setBusinessData] = useState({
+          name: "Classic Barber Shop",
+          sector: "beauty",
+          logo: "https://via.placeholder.com/100x100/8B4513/white?text=CBS",
+          address: "123 Rue de la Coiffure, Paris",
+          phone: "+33 1 23 45 67 89",
+          email: "contact@classicbarber.com",
+          colors: {
+            primary: "#8B4513",
+            secondary: "#D2691E",
+            background: "#FEF3C7",
+          },
+          position: "right",
+          theme: "modern",
+        });
+
+        const [employees, setEmployees] = useState([
+          {
+            id: 1,
+            name: "John Smith",
+            role: "Barbier senior",
+            specialty: "Coupes modernes",
+            experience: "8 ans",
+            rating: 4.9,
+          },
+          {
+            id: 2,
+            name: "Mike Johnson",
+            role: "Styliste",
+            specialty: "Barbe et styling",
+            experience: "5 ans",
+            rating: 4.8,
+          },
+          {
+            id: 3,
+            name: "Alex Brown",
+            role: "Barbier",
+            specialty: "Coupes classiques",
+            experience: "12 ans",
+            rating: 4.7,
+          },
+        ]);
+
+        const [services, setServices] = useState([
+          {
+            id: 1,
+            name: "Coupe de cheveux",
+            duration: 45,
+            price: 25,
+            category: "coiffure",
+            popular: false,
+          },
+          {
+            id: 2,
+            name: "Taille de barbe",
+            duration: 30,
+            price: 15,
+            category: "barbe",
+            popular: false,
+          },
+          {
+            id: 3,
+            name: "Coupe + Barbe",
+            duration: 60,
+            price: 35,
+            category: "combo",
+            popular: true,
+          },
+          {
+            id: 4,
+            name: "Service Premium",
+            duration: 90,
+            price: 50,
+            category: "premium",
+            popular: false,
+          },
+        ]);
+
+        const sectors = [
+          {
+            id: "beauty",
+            name: "Coiffure/Beauté",
+            icon: "💇‍♂️",
+            color: "#8B4513",
+          },
+          { id: "food", name: "Restaurant", icon: "🍽️", color: "#DC2626" },
+          { id: "health", name: "Médical", icon: "⚕️", color: "#059669" },
+          {
+            id: "fitness",
+            name: "Sport/Fitness",
+            icon: "💪",
+            color: "#7C3AED",
+          },
+          { id: "education", name: "Éducation", icon: "📚", color: "#0EA5E9" },
+        ];
+
+        const generateSDKCode = () => {
+          const endScriptTag = "</scr" + "ipt>";
+
+          return `<!-- Code d'intégration généré automatiquement -->
+      <div class="booking-widget-container"
+           data-business-id="${businessData.name
+             .toLowerCase()
+             .replace(/\s+/g, "-")}"
+           data-position="${businessData.position}"
+           data-theme="${businessData.theme}">
+      </div>
+
+      <script async src="https://cdn.platform.com/widgets/${businessData.name
+        .toLowerCase()
+        .replace(/\s+/g, "-")}/booking-widget.js">${endScriptTag}
+      <link rel="stylesheet" href="https://cdn.platform.com/widgets/${businessData.name
+        .toLowerCase()
+        .replace(/\s+/g, "-")}/booking-widget.css">`;
+        };
+
+        const renderDashboard = () => (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800">Dashboard</h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <div className="bg-white p-6 rounded-lg shadow-md">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-gray-600">
+                      Réservations ce mois
+                    </p>
+                    <p className="text-3xl font-bold text-blue-600">127</p>
+                  </div>
+                  <Calendar className="w-8 h-8 text-blue-600" />
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-md">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-gray-600">Chiffre d'affaires</p>
+                    <p className="text-3xl font-bold text-green-600">3,247€</p>
+                  </div>
+                  <BarChartHorizontal className="w-8 h-8 text-green-600" />
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-md">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-gray-600">Taux de conversion</p>
+                    <p className="text-3xl font-bold text-purple-600">68%</p>
+                  </div>
+                  <Eye className="w-8 h-8 text-purple-600" />
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-md">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm text-gray-600">Note moyenne</p>
+                    <p className="text-3xl font-bold text-yellow-600">4.8</p>
+                  </div>
+                  <Star className="w-8 h-8 text-yellow-600" />
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white p-6 rounded-lg shadow-md">
+              <h3 className="text-lg font-semibold mb-4">
+                Aperçu de votre widget
+              </h3>
+              <div className="flex items-center justify-center bg-gray-100 p-8 rounded-lg">
+                <div
+                  className="p-4 rounded-lg shadow-lg"
+                  style={{ backgroundColor: businessData.colors.primary }}
+                >
+                  <div className="text-white text-center">
+                    <Scissors className="w-8 h-8 mx-auto mb-2" />
+                    <h4 className="font-bold">{businessData.name}</h4>
+                    <button
+                      className="mt-2 px-4 py-2 bg-white rounded"
+                      style={{ color: businessData.colors.primary }}
+                    >
+                      Réserver
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+        const renderBusiness = () => (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800">
+              Configuration Business
+            </h2>
+
+            <div className="bg-white p-6 rounded-lg shadow-md space-y-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Secteur d'activité
+                </label>
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                  {sectors.map((sector) => (
+                    <div
+                      key={sector.id}
+                      className={`p-3 border-2 rounded-lg cursor-pointer text-center transition-all ${
+                        businessData.sector === sector.id
+                          ? "border-blue-500 bg-blue-50"
+                          : "border-gray-200 hover:border-gray-300"
+                      }`}
+                      onClick={() =>
+                        setBusinessData({ ...businessData, sector: sector.id })
+                      }
+                    >
+                      <div className="text-2xl mb-1">{sector.icon}</div>
+                      <div className="text-xs font-medium">{sector.name}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Nom de l'établissement
+                  </label>
+                  <input
+                    type="text"
+                    value={businessData.name}
+                    onChange={(e) =>
+                      setBusinessData({ ...businessData, name: e.target.value })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    value={businessData.email}
+                    onChange={(e) =>
+                      setBusinessData({
+                        ...businessData,
+                        email: e.target.value,
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Téléphone
+                  </label>
+                  <input
+                    type="tel"
+                    value={businessData.phone}
+                    onChange={(e) =>
+                      setBusinessData({
+                        ...businessData,
+                        phone: e.target.value,
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Adresse
+                  </label>
+                  <input
+                    type="text"
+                    value={businessData.address}
+                    onChange={(e) =>
+                      setBusinessData({
+                        ...businessData,
+                        address: e.target.value,
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <button className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 flex items-center">
+                <Save className="w-4 h-4 mr-2" />
+                Sauvegarder
+              </button>
+            </div>
+          </div>
+        );
+
+        const renderEmployees = () => (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-2xl font-bold text-gray-800">
+                Gestion de l'équipe
+              </h2>
+              <button className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 flex items-center">
+                <Plus className="w-4 h-4 mr-2" />
+                Ajouter un employé
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {employees.map((employee) => (
+                <div
+                  key={employee.id}
+                  className="bg-white p-6 rounded-lg shadow-md"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center">
+                      <Users className="w-6 h-6 text-gray-600" />
+                    </div>
+                    <div className="flex space-x-2">
+                      <button className="text-blue-600 hover:text-blue-800">
+                        <Edit2 className="w-4 h-4" />
+                      </button>
+                      <button className="text-red-600 hover:text-red-800">
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                  <h3 className="font-semibold text-lg mb-1">
+                    {employee.name}
+                  </h3>
+                  <p className="text-gray-600 text-sm mb-2">{employee.role}</p>
+                  <p className="text-gray-500 text-sm mb-3">
+                    {employee.specialty}
+                  </p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-500">
+                      {employee.experience}
+                    </span>
+                    <div className="flex items-center">
+                      <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                      <span className="text-sm ml-1">{employee.rating}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+
+        const renderServices = () => (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-2xl font-bold text-gray-800">
+                Services proposés
+              </h2>
+              <button className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 flex items-center">
+                <Plus className="w-4 h-4 mr-2" />
+                Ajouter un service
+              </button>
+            </div>
+            <div className="bg-white rounded-lg shadow-md overflow-hidden">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Service
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Durée
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Prix
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Catégorie
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  {services.map((service) => (
+                    <tr key={service.id} className="hover:bg-gray-50">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-sm font-medium text-gray-900 flex items-center">
+                          {service.name}
+                          {service.popular && (
+                            <span className="ml-2 px-2 py-1 text-xs bg-red-100 text-red-800 rounded-full">
+                              Populaire
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <Clock className="w-4 h-4 inline mr-1" />
+                        {service.duration} min
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-green-600">
+                        {service.price}€
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span className="px-2 py-1 bg-gray-100 rounded-full text-xs">
+                          {service.category}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <div className="flex space-x-2">
+                          <button className="text-blue-600 hover:text-blue-800">
+                            <Edit2 className="w-4 h-4" />
+                          </button>
+                          <button className="text-red-600 hover:text-red-800">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+
+        const renderWidget = () => (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800">
+              Configuration Widget
+            </h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="bg-white p-6 rounded-lg shadow-md space-y-6">
+                <h3 className="text-lg font-semibold">Personnalisation</h3>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Couleur principale
+                  </label>
+                  <div className="flex items-center space-x-3">
+                    <input
+                      type="color"
+                      value={businessData.colors.primary}
+                      onChange={(e) =>
+                        setBusinessData({
+                          ...businessData,
+                          colors: {
+                            ...businessData.colors,
+                            primary: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-12 h-12 border border-gray-300 rounded-md"
+                    />
+                    <input
+                      type="text"
+                      value={businessData.colors.primary}
+                      onChange={(e) =>
+                        setBusinessData({
+                          ...businessData,
+                          colors: {
+                            ...businessData.colors,
+                            primary: e.target.value,
+                          },
+                        })
+                      }
+                      className="flex-1 px-3 py-2 border border-gray-300 rounded-md"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Position du widget
+                  </label>
+                  <div className="grid grid-cols-3 gap-3">
+                    {["left", "center", "right"].map((pos) => (
+                      <button
+                        key={pos}
+                        className={`p-3 border-2 rounded-lg text-center transition-all ${
+                          businessData.position === pos
+                            ? "border-blue-500 bg-blue-50"
+                            : "border-gray-200 hover:border-gray-300"
+                        }`}
+                        onClick={() =>
+                          setBusinessData({ ...businessData, position: pos })
+                        }
+                      >
+                        {pos === "left" && "←"} {pos === "center" && "↔"}{" "}
+                        {pos === "right" && "→"}
+                        <div className="text-xs mt-1 capitalize">{pos}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Thème
+                  </label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {["modern", "classic"].map((theme) => (
+                      <button
+                        key={theme}
+                        className={`p-3 border-2 rounded-lg text-center transition-all ${
+                          businessData.theme === theme
+                            ? "border-blue-500 bg-blue-50"
+                            : "border-gray-200 hover:border-gray-300"
+                        }`}
+                        onClick={() =>
+                          setBusinessData({ ...businessData, theme: theme })
+                        }
+                      >
+                        <div className="capitalize">{theme}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="bg-white p-6 rounded-lg shadow-md">
+                <h3 className="text-lg font-semibold mb-4">
+                  Aperçu en temps réel
+                </h3>
+                <div className="bg-gray-100 p-4 rounded-lg min-h-96 relative">
+                  <div
+                    className={`absolute ${
+                      businessData.position === "left"
+                        ? "left"
+                        : businessData.position === "right"
+                        ? "right"
+                        : "left-1/2 transform -translate-x-1/2"
+                    }-4 top-4 w-80 max-w-full`}
+                  >
+                    <div
+                      className="p-4 rounded-lg shadow-lg text-white"
+                      style={{ backgroundColor: businessData.colors.primary }}
+                    >
+                      <div className="flex justify-between items-center mb-3">
+                        <h4 className="font-bold">✂️ Réservation</h4>
+                        <button className="text-white">×</button>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="bg-white/20 p-3 rounded">
+                          <div className="text-sm">Coupe de cheveux</div>
+                          <div className="text-xs opacity-75">45 min • 25€</div>
+                        </div>
+                        <div className="bg-white/20 p-3 rounded">
+                          <div className="text-sm">Taille de barbe</div>
+                          <div className="text-xs opacity-75">30 min • 15€</div>
+                        </div>
+                        <button className="w-full bg-white text-gray-800 py-2 rounded font-medium">
+                          Suivant
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+        const renderSDK = () => (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800">
+              Code d'intégration
+            </h2>
+            <div className="bg-white p-6 rounded-lg shadow-md">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-lg font-semibold">
+                  SDK généré automatiquement
+                </h3>
+                <div className="flex space-x-2">
+                  <button className="bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700 flex items-center">
+                    <Copy className="w-4 h-4 mr-2" />
+                    Copier
+                  </button>
+                  <button className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 flex items-center">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Tester
+                  </button>
+                </div>
+              </div>
+              <div className="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm overflow-x-auto">
+                <pre>{generateSDKCode()}</pre>
+              </div>
+              <div className="mt-4 p-4 bg-blue-50 rounded-lg">
+                <h4 className="font-semibold text-blue-800 mb-2">
+                  Instructions d'installation
+                </h4>
+                <ol className="text-sm text-blue-700 space-y-1 list-decimal list-inside">
+                  <li>Copiez le code ci-dessus</li>
+                  <li>
+                    Collez-le dans votre site web, juste avant la balise{" "}
+                    {"</" + "body>"}.
+                  </li>
+                  <li>Le widget apparaîtra automatiquement sur votre site</li>
+                  <li>
+                    Personnalisez la position avec l'attribut data-position
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div className="bg-white p-6 rounded-lg shadow-md">
+              <h3 className="text-lg font-semibold mb-4">URLs et endpoints</h3>
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700">
+                    Widget URL
+                  </label>
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="text"
+                      value={`https://widgets.platform.com/${businessData.name
+                        .toLowerCase()
+                        .replace(/\s+/g, "-")}/booking.html`}
+                      readOnly
+                      className="flex-1 px-3 py-2 bg-gray-50 border border-gray-300 rounded-md"
+                    />
+                    <button className="text-blue-600 hover:text-blue-800">
+                      <Copy className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700">
+                    API Endpoint
+                  </label>
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="text"
+                      value={`https://api.platform.com/v1/${businessData.name
+                        .toLowerCase()
+                        .replace(/\s+/g, "-")}/bookings`}
+                      readOnly
+                      className="flex-1 px-3 py-2 bg-gray-50 border border-gray-300 rounded-md"
+                    />
+                    <button className="text-blue-600 hover:text-blue-800">
+                      <Copy className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+        const tabs = [
+          { id: "dashboard", name: "Dashboard", icon: BarChartHorizontal },
+          { id: "business", name: "Business", icon: Settings },
+          { id: "employees", name: "Équipe", icon: Users },
+          { id: "services", name: "Services", icon: Scissors },
+          { id: "widget", name: "Widget", icon: Palette },
+          { id: "sdk", name: "Code SDK", icon: Code },
+        ];
+
+        return (
+          <div className="min-h-screen bg-gray-100">
+            <div className="bg-white shadow-sm border-b">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex justify-between h-16">
+                  <div className="flex items-center">
+                    <h1 className="text-xl font-bold text-gray-900">
+                      📅 BookingPlatform
+                    </h1>
+                  </div>
+                  <div className="flex items-center space-x-4">
+                    <div className="text-sm text-gray-600">
+                      {businessData.name}
+                    </div>
+                    <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                      U
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <div className="flex flex-col lg:flex-row gap-8">
+                <div className="lg:w-64 flex-shrink-0">
+                  <div className="bg-white rounded-lg shadow-md p-4">
+                    <nav className="space-y-2">
+                      {tabs.map((tab) => {
+                        const Icon = tab.icon;
+                        return (
+                          <button
+                            key={tab.id}
+                            onClick={() => setActiveTab(tab.id)}
+                            className={`w-full flex items-center px-3 py-2 text-left rounded-md transition-colors ${
+                              activeTab === tab.id
+                                ? "bg-blue-100 text-blue-700"
+                                : "text-gray-600 hover:bg-gray-100"
+                            }`}
+                          >
+                            <Icon className="w-5 h-5 mr-3" />
+                            {tab.name}
+                          </button>
+                        );
+                      })}
+                    </nav>
+                  </div>
+                </div>
+                <div className="flex-1">
+                  {activeTab === "dashboard" && renderDashboard()}
+                  {activeTab === "business" && renderBusiness()}
+                  {activeTab === "employees" && renderEmployees()}
+                  {activeTab === "services" && renderServices()}
+                  {activeTab === "widget" && renderWidget()}
+                  {activeTab === "sdk" && renderSDK()}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      const container = document.getElementById("root");
+      const root = ReactDOM.createRoot(container);
+      root.render(<BackofficePrototype />);
+    </script>
+  </body>
+</html>
